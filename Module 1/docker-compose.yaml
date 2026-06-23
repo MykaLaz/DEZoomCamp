@@ -1,0 +1,39 @@
+services:
+  postgres-18:
+    image: postgres:18
+    container_name: postgres-18
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: ny_taxi
+    volumes:
+      - ny_taxi_postgres_data:/var/lib/postgresql
+    ports:
+      - "5433:5432"
+    networks:
+      - pipenet
+    restart: unless-stopped
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgAdmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: root
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    ports:
+      - "8085:80"
+    networks:
+      - pipenet
+    restart: unless-stopped
+
+networks:
+  pipenet:
+    driver: bridge
+
+volumes:
+  ny_taxi_postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local

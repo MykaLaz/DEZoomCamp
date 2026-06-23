@@ -1,0 +1,38 @@
+# --- Project Directories ---
+.idea/
+.venv/
+.ipynb_checkpoints/
+
+# --- Terraform ---
+**/terraform.tfvars
+**/terraform.tfvars.json
+**/.terraform/
+**/terraform.tfstate*
+**/crash.log
+**/.terraform.lock.hcl
+
+# --- Keys and Secrets ---
+**/*.pem
+**/*.key
+**/*.crt
+**/*.p12
+Module*/**/keys/
+Module*/**/*key.json
+
+# --- Data (CSV, Parquet) ---
+Module*/**/*.csv
+Module*/**/*.parquet
+
+# --- System Files ---
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
