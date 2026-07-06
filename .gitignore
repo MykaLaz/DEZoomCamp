@@ -16,6 +16,8 @@
 **/*.key
 **/*.crt
 **/*.p12
+**/*.env
+**/*.env_encoded
 Module*/**/keys/
 Module*/**/*key.json
 

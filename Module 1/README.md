@@ -329,7 +329,7 @@ I will use Yandex Cloud services instead of GCP.
    - compute.admin (analogue for Compute Engine in GCP)
    - storage.admin (analogue for GCP Bucket)
    - yq.admin (analogue for BigQuery in GCP)
-4. Go to the Yandex Console and choose your new service account "terraform-runner". Up right you will see a button "Create a new key" -> "Create an authorised key". Choose the encryption algorith and click "Create". Download the keys.
+4. Go to the Yandex Console and choose your new service account "terraform-runner". Up right you will see a button "Create a new key" -> "Create an authorised key". Choose the encryption algorithm and click "Create". Download the keys.
 5. [Download a terraform client](https://github.com/DataTalksClub/data-engineering-zoomcamp/tree/main/01-docker-terraform/terraform) and install it to your local machine.
 6. Now create a terraform directory.
    - Into this directory create a configuration file "main.tf" on your local machine and put there:
