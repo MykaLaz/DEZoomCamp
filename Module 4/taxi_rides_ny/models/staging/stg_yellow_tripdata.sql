@@ -1,0 +1,30 @@
+-- Selecting relevant columns from the raw green trip data
+SELECT
+    -- identifiers
+      CAST(vendorid AS INT) AS vendor_id
+    , CAST(ratecodeid AS INT) AS ratecode_id
+    , CAST(pulocationid AS INT) AS pickup_location_id
+    , CAST(dolocationid AS INT) AS dropoff_location_id
+
+    -- timestamps
+    , CAST(tpep_pickup_datetime AS timestamp) AS pickup_datetime
+    , CAST(tpep_dropoff_datetime AS timestamp) AS dropoff_datetime
+
+    -- trip info
+    , store_and_fwd_flag
+    , CAST(passenger_count AS FLOAT) AS passenger_count
+    , CAST(trip_distance AS FLOAT) AS trip_distance
+    , 1 AS trip_type
+
+    -- payment info
+    , CAST(fare_amount AS NUMERIC) AS fare_amount
+    , CAST(extra AS NUMERIC) AS extra
+    , CAST(mta_tax AS NUMERIC) AS mta_tax
+    , CAST(tip_amount AS NUMERIC) AS tip_amount
+    , CAST(tolls_amount AS NUMERIC) AS tolls_amount
+    , 0 AS ehail_fee
+    , CAST(improvement_surcharge AS NUMERIC) AS improvement_surcharge
+    , CAST(total_amount AS NUMERIC) AS total_amount
+    , CAST(payment_type AS NUMERIC) AS payment_type
+  FROM {{ source('raw_data','yellow_tripdata') }}
+ WHERE vendorid IS NOT NULL

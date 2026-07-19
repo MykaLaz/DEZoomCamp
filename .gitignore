@@ -2,6 +2,8 @@
 .idea/
 .venv/
 .ipynb_checkpoints/
+Module*/**/.zed
+Module*/**/zed
 
 # --- Terraform ---
 **/terraform.tfvars
@@ -24,6 +26,8 @@ Module*/**/*key.json
 # --- Data (CSV, Parquet) ---
 Module*/**/*.csv
 Module*/**/*.parquet
+Module*/**/data
+Module*/**/*.duckdb
 
 # --- System Files ---
 .DS_Store
@@ -38,3 +42,8 @@ __pycache__/
 *.pyo
 .pytest_cache/
 .coverage
+
+# —— DBT ——
+Module*/**/target
+Module*/**/dbt_packages/
+Module*/**/logs/
